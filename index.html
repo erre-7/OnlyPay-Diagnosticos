@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Comercial — OnlyPay × Cloud Humans</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand:#3F40A8; --brand-dark:#252664; --brand-light:#E2E2F1; --brand-mid:#8B8CCA;
+  --ch-orange:#FF8C42; --ch-orange-light:#FFF5EE;
+  --green:#10B981; --green-light:#ECFDF5;
+  --amber:#F59E0B; --amber-light:#FFFBEB;
+  --blue:#3B82F6; --blue-light:#EFF6FF;
+  --purple:#8B5CF6; --purple-light:#F3EEFE;
+  --red:#EF4444;
+  --dark:#0d2900; --gray:#6B7280;
+  --gray-light:#FBFCF7; --gray-border:#E5E9DC;
+  --white:#FFFFFF; --text:#0e1a0a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--gray-light); color:var(--text); min-height:100vh; }
+.site-header { background:var(--white); border-bottom:1px solid var(--gray-border); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px; position:sticky; top:0; z-index:100; }
+.logos { display:flex; align-items:center; gap:1.25rem; }
+.logo-client { display:flex; align-items:center; gap:0.5rem; }
+.logo-client .name { font-size:1.5rem; font-weight:700; color:var(--brand); letter-spacing:-0.04em; font-family:'DM Sans',sans-serif; text-transform:lowercase; }
+.logo-client img { height:36px; width:auto; max-width:160px; object-fit:contain; }
+.logo-sep { width:1px; height:24px; background:var(--gray-border); }
+.logo-ch img { height:32px; width:auto; display:block; }
+.header-badge { background:var(--brand-light); color:var(--brand-dark); font-size:0.75rem; font-weight:600; padding:0.3rem 0.75rem; border-radius:20px; letter-spacing:0.02em; }
+.nav-tabs { background:var(--white); border-bottom:1px solid var(--gray-border); display:flex; padding:0 2rem; overflow-x:auto; position:sticky; top:60px; z-index:90; }
+.nav-tab { padding:0.875rem 1.25rem; font-size:0.85rem; font-weight:500; color:var(--gray); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all 0.2s; background:none; border:none; font-family:'DM Sans',sans-serif; }
+.nav-tab:hover { color:var(--brand); }
+.nav-tab.active { color:var(--brand); border-bottom-color:var(--brand); font-weight:600; }
+.main { max-width:1100px; margin:0 auto; padding:2.5rem 2rem; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+.section-header { margin-bottom:2rem; }
+.section-title { font-size:1.5rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+.section-subtitle { font-size:0.875rem; color:var(--gray); margin-top:0.35rem; }
+.section-rule { width:32px; height:3px; background:var(--brand); border-radius:2px; margin-top:0.6rem; }
+
+.hero-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr 1fr; gap:1rem; margin-bottom:1rem; }
+.hero-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.4rem; position:relative; overflow:hidden; }
+.hero-card.featured { background:linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); border-color:transparent; }
+.hero-card .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.5rem; }
+.hero-card.featured .label { color:rgba(255,255,255,0.85); }
+.hero-card .value { font-size:1.9rem; font-weight:700; color:var(--text); letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+.hero-card.featured .value { color:white; font-size:2.2rem; }
+.hero-card .sub { font-size:0.75rem; color:var(--gray); margin-top:0.4rem; }
+.hero-card.featured .sub { color:rgba(255,255,255,0.85); }
+.accent-bar { position:absolute; bottom:0; left:0; height:3px; width:100%; background:var(--brand); border-radius:0 0 14px 14px; }
+.hero-card.featured .accent-bar { background:rgba(255,255,255,0.3); }
+
+.sc-sel-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.sc-sel-btn { padding:0.35rem 0.9rem; border-radius:20px; font-size:0.8rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; }
+.sc-sel-btn:hover { border-color:var(--brand); color:var(--brand); }
+.sc-sel-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.sc-sel-btn.custom { border-color:var(--brand); color:var(--brand-dark); }
+.sc-sel-btn.custom.active { background:var(--brand-dark); border-color:var(--brand-dark); }
+
+.tag-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+.tag-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; border-top:3px solid var(--brand); }
+.tag-card.orange { border-top-color:var(--ch-orange); }
+.tag-card.blue { border-top-color:var(--blue); }
+.tag-card.purple { border-top-color:var(--purple); }
+.tag-name { font-weight:700; font-size:0.95rem; color:var(--text); margin-bottom:0.25rem; }
+.tag-badge { display:inline-block; font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:6px; margin-bottom:0.75rem; background:var(--brand-light); color:var(--brand-dark); }
+.tag-card.orange .tag-badge { background:var(--ch-orange-light); color:var(--ch-orange); }
+.tag-card.blue .tag-badge { background:var(--blue-light); color:var(--blue); }
+.tag-card.purple .tag-badge { background:var(--purple-light); color:var(--purple); }
+.tag-desc { font-size:0.8rem; color:var(--gray); line-height:1.5; }
+.tag-pills { display:flex; gap:0.4rem; margin-top:0.75rem; flex-wrap:wrap; }
+.pill { font-size:0.68rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:4px; }
+.pill-brand { background:var(--brand-light); color:var(--brand-dark); }
+.pill-orange { background:var(--ch-orange-light); color:var(--ch-orange); }
+.pill-blue { background:var(--blue-light); color:var(--blue); }
+.pill-purple { background:var(--purple-light); color:var(--purple); }
+.info-box { background:var(--green-light); border-left:3px solid var(--green); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-top:1.5rem; font-size:0.875rem; color:var(--text); line-height:1.55; }
+.info-box strong { color:var(--green); }
+.brand-info-box { background:var(--brand-light); border-left:3px solid var(--brand); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-bottom:2rem; font-size:0.85rem; color:var(--brand-dark); display:flex; align-items:center; gap:1rem; }
+
+.comp-section { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.75rem; }
+.comp-title { font-size:1rem; font-weight:700; margin-bottom:0.25rem; }
+.comp-sub { font-size:0.8rem; color:var(--gray); margin-bottom:1.5rem; }
+.bar-row { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px dashed var(--gray-border); }
+.bar-row:last-of-type { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+.bar-label { width:280px; flex-shrink:0; padding-top:0.15rem; }
+.bar-label .name { font-size:0.85rem; font-weight:600; color:var(--text); display:block; margin-bottom:0.2rem; line-height:1.3; }
+.bar-label .desc { font-size:0.72rem; color:var(--gray); line-height:1.45; display:block; }
+.bar-row .bar-track-wrap { flex:1; display:flex; align-items:center; gap:0.75rem; padding-top:0.25rem; flex-wrap:wrap; }
+.bar-track { flex:1; height:28px; background:var(--gray-light); border-radius:6px; overflow:hidden; min-width:120px; }
+.bar-fill { height:100%; border-radius:6px; display:flex; align-items:center; padding-left:0.75rem; transition:width .25s ease; }
+.bar-fill span { font-size:0.72rem; font-weight:600; color:white; white-space:nowrap; }
+.bar-pct { font-size:0.85rem; font-weight:700; color:var(--text); width:46px; text-align:right; }
+.bar-tag { font-size:0.7rem; font-weight:600; padding:0.15rem 0.5rem; border-radius:4px; width:96px; text-align:center; flex-shrink:0; }
+.bar-tag.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.bar-tag.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.bar-tag.visualizacao { background:var(--blue-light); color:var(--blue); }
+.bar-tag.n3 { background:var(--purple-light); color:var(--purple); }
+.bar-customize { display:flex; align-items:center; gap:0.5rem; }
+.bar-customize select { padding:0.25rem 0.4rem; font-size:0.7rem; border:1px solid var(--gray-border); border-radius:6px; background:white; font-family:'DM Sans',sans-serif; cursor:pointer; }
+.bar-customize input[type=range] { width:80px; accent-color:var(--brand); }
+.bar-customize .ret-pct { font-family:'DM Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--brand-dark); width:36px; text-align:right; }
+.switch-mini { position:relative; display:inline-block; width:32px; height:18px; }
+.switch-mini input { opacity:0; width:0; height:0; }
+.switch-mini span { position:absolute; cursor:pointer; inset:0; background:#cbd0bf; border-radius:18px; transition:.2s; }
+.switch-mini span::before { content:""; position:absolute; height:14px; width:14px; left:2px; top:2px; background:white; border-radius:50%; transition:.2s; }
+.switch-mini input:checked + span { background:var(--brand); }
+.switch-mini input:checked + span::before { transform:translateX(14px); }
+.bar-row.excluded { opacity:0.4; }
+.bar-row.excluded .bar-fill { background:#cbd0bf !important; }
+
+#comp-live-banner { display:none; background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 100%); color:white; padding:1.25rem 1.75rem; border-radius:14px; margin-bottom:1rem; box-shadow:0 6px 20px rgba(0,0,0,0.15); position:sticky; top:108px; z-index:50; }
+#comp-live-banner .live-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+#comp-live-banner .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; margin-bottom:0.2rem; }
+#comp-live-banner .num-row { display:flex; align-items:baseline; gap:0.6rem; }
+#comp-live-banner .live-num { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+#comp-live-banner .delta { font-size:0.85rem; opacity:0.85; }
+#comp-live-banner .help { font-size:0.78rem; opacity:0.9; line-height:1.5; max-width:340px; }
+
+.mode-toggle { display:inline-flex; background:var(--white); border:1px solid var(--gray-border); border-radius:10px; padding:3px; margin-bottom:1.25rem; }
+.mode-toggle button { padding:0.45rem 1rem; font-size:0.8rem; font-weight:600; border:none; background:transparent; color:var(--gray); border-radius:8px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.mode-toggle button.active { background:var(--brand); color:white; }
+
+.impact-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.impact-card.highlight { border-color:var(--brand); }
+.impact-label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.75rem; }
+.impact-compare { display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem; }
+.impact-before, .impact-after { text-align:center; flex:1; }
+.impact-arrow { font-size:1.2rem; color:var(--brand); }
+.impact-val { font-size:1.6rem; font-weight:800; font-family:'DM Mono',monospace; letter-spacing:-0.03em; line-height:1; }
+.impact-val.before { color:var(--gray); }
+.impact-val.after { color:var(--green); }
+.impact-sub { font-size:0.72rem; color:var(--gray); margin-top:0.3rem; }
+.impact-delta { font-size:0.78rem; font-weight:700; background:var(--green-light); color:var(--green); padding:0.25rem 0.65rem; border-radius:20px; display:inline-block; }
+.metrics-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem; }
+.scale-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+.scale-card { background:var(--gray-light); border-radius:12px; padding:1.25rem; text-align:center; }
+.scale-card.featured { background:var(--brand-light); border:1.5px solid var(--brand-mid); }
+.scale-val { font-family:'DM Mono',monospace; font-size:1.8rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; }
+.scale-label { font-size:0.78rem; color:var(--gray); margin-top:0.3rem; line-height:1.4; }
+.time-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.time-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; }
+.time-icon { font-size:1.4rem; margin-bottom:0.5rem; }
+.time-title { font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:0.3rem; }
+.time-desc { font-size:0.78rem; color:var(--gray); line-height:1.45; }
+.op-control { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.op-control label { font-size:0.78rem; font-weight:500; color:var(--gray); width:140px; }
+.ctrl-btn { width:32px; height:32px; border-radius:50%; border:2px solid var(--brand); background:white; color:var(--brand); font-size:1.1rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; }
+.ctrl-btn:hover { background:var(--brand); color:white; }
+.ctrl-val-op { font-size:1.2rem; font-weight:700; color:var(--brand); min-width:4rem; text-align:center; font-family:'DM Mono',monospace; }
+
+.methods-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+.method-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; overflow:hidden; }
+.method-head { background:var(--brand); color:white; padding:0.875rem 1rem; font-weight:700; font-size:0.9rem; }
+.method-body { padding:1rem; }
+.method-desc { font-size:0.8rem; color:var(--gray); margin-bottom:0.875rem; line-height:1.5; font-weight:500; text-align:center; }
+.vant { font-size:0.78rem; color:var(--green); font-weight:600; margin-bottom:0.2rem; }
+.method-text { font-size:0.76rem; color:var(--gray); line-height:1.45; }
+
+.audit-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+.ticket-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; overflow:hidden; }
+.ticket-head { padding:0.875rem 1.25rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--gray-border); background:var(--gray-light); }
+.ticket-tag-label { font-size:0.72rem; font-weight:700; font-family:'DM Mono',monospace; color:var(--gray); letter-spacing:0.02em; }
+.ticket-badge { font-size:0.68rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:20px; white-space:nowrap; }
+.ticket-badge.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.ticket-badge.visualizacao { background:var(--blue-light); color:var(--blue); }
+.ticket-badge.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.ticket-badge.n3 { background:var(--purple-light); color:var(--purple); }
+.ticket-body { padding:1.25rem; }
+.ticket-chat { margin-bottom:1rem; }
+.msg-bubble { font-size:0.8rem; line-height:1.55; padding:0.6rem 0.85rem; border-radius:12px 12px 12px 4px; background:#f0f2f5; color:var(--text); display:inline-block; max-width:100%; }
+.msg-bubble.agent { background:var(--brand-light); color:var(--brand-dark); border-radius:12px 12px 4px 12px; margin-top:0.4rem; }
+.msg-who { font-size:0.65rem; color:var(--gray); margin-top:0.25rem; }
+.ticket-why { background:var(--gray-light); border-radius:8px; padding:0.75rem 1rem; font-size:0.78rem; color:var(--gray); line-height:1.55; border-left:3px solid var(--brand); }
+.ticket-why strong { color:var(--brand-dark); }
+.audit-filter-bar { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1.25rem; }
+.audit-filter-bar .filter-label { font-size:0.78rem; font-weight:600; color:var(--gray); margin-right:0.25rem; }
+.filter-btn { padding:0.3rem 0.85rem; border-radius:20px; font-size:0.78rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; white-space:nowrap; }
+.filter-btn:hover { border-color:var(--brand); color:var(--brand); }
+.filter-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.edicao.active { background:var(--ch-orange); border-color:var(--ch-orange); color:white; }
+.filter-btn.viz.active { background:var(--blue); border-color:var(--blue); color:white; }
+.filter-btn.cont.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.n3.active { background:var(--purple); border-color:var(--purple); color:white; }
+.audit-count { font-size:0.78rem; color:var(--gray); margin-left:auto; }
+.ticket-card.hidden { display:none; }
+
+.roi-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:1.25rem; }
+.roi-input { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.roi-input h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:1rem; }
+.roi-field { margin-bottom:1rem; }
+.roi-field label { display:block; font-size:0.78rem; font-weight:500; color:var(--text); margin-bottom:0.35rem; }
+.roi-field input { width:100%; padding:0.55rem 0.75rem; font-family:'DM Sans',sans-serif; font-size:0.9rem; border:1px solid var(--gray-border); border-radius:8px; background:white; color:var(--text); }
+.roi-output { background:linear-gradient(135deg,var(--dark) 0%,#1f3d10 100%); color:white; border-radius:14px; padding:1.75rem; }
+.roi-output h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); margin-bottom:0.5rem; }
+.roi-period { display:inline-flex; background:rgba(255,255,255,0.08); border-radius:8px; padding:3px; margin-bottom:1.25rem; }
+.roi-period button { padding:0.35rem 0.85rem; font-size:0.75rem; font-weight:600; border:none; background:transparent; color:rgba(255,255,255,0.7); border-radius:6px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.roi-period button.active { background:var(--brand); color:white; }
+.roi-result { background:rgba(255,255,255,0.08); border-radius:10px; padding:1rem 1.25rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center; }
+.roi-result.feat { background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.3); }
+.roi-result .lbl { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); display:block; margin-bottom:0.2rem; }
+.roi-result .desc { font-size:0.7rem; color:rgba(255,255,255,0.7); }
+.roi-result .val { font-family:'DM Mono',monospace; font-size:1.4rem; font-weight:700; color:white; }
+.roi-result.feat .val { color:var(--brand); font-size:1.6rem; }
+
+@media(max-width:768px) {
+  .hero-grid { grid-template-columns:1fr 1fr; }
+  .tag-grid { grid-template-columns:1fr; }
+  .methods-grid { grid-template-columns:1fr 1fr; }
+  .bar-label { width:130px; font-size:0.72rem; }
+  .audit-grid { grid-template-columns:1fr; }
+  .metrics-grid { grid-template-columns:1fr; }
+  .roi-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body><header class="site-header">
+<div class="logos">
+<div class="logo-client"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgODAiIHdpZHRoPSIyMjAiIGhlaWdodD0iODAiPgogIDxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzRjQwQTgiIHN0cm9rZS13aWR0aD0iMy4yIi8+CiAgPHRleHQgeD0iNDAiIHk9IjQ5IiBmb250LWZhbWlseT0iJ0hlbHZldGljYSBOZXVlJyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIgogICAgICAgIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiMzRjQwQTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMC41Ij5PUDwvdGV4dD4KICA8dGV4dCB4PSI4NiIgeT0iMzYiIGZvbnQtZmFtaWx5PSInSGVsdmV0aWNhIE5ldWUnLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICAgICAgZm9udC1zaXplPSIyMCIgZmlsbD0iIzNGNDBBOCIgbGV0dGVyLXNwYWNpbmc9IjMiPk9OTFk8L3RleHQ+CiAgPHRleHQgeD0iODYiIHk9IjYwIiBmb250LWZhbWlseT0iJ0hlbHZldGljYSBOZXVlJyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIgogICAgICAgIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMzRjQwQTgiIGxldHRlci1zcGFjaW5nPSIzIj5QQVk8L3RleHQ+Cjwvc3ZnPgo=" alt="OnlyPay"></div>
+
+</div>
+<div class="header-badge">Diagnóstico Comercial · 704 conversas analisadas</div>
+</header><nav class="nav-tabs">
+<button class="nav-tab active" onclick="showTab('visao-geral',this)">Visão geral</button>
+<button class="nav-tab" onclick="showTab('composicao',this)">Composição da base</button>
+<button class="nav-tab" onclick="showTab('impacto',this)">Impacto operacional</button>
+<button class="nav-tab" onclick="showTab('operacao',this)">Alinhamento operacional</button>
+<button class="nav-tab" onclick="showTab('auditoria',this)">Amostras de auditoria</button>
+</nav><main class="main">
+<div id="visao-geral" class="tab-content active">
+<div class="section-header">
+<div class="section-title">Diagnóstico Comercial — OnlyPay</div>
+<div class="section-subtitle">704 conversas analisadas · 11 macro-temas consolidados · 10–27 abr 2026 (18 dias)</div>
+<div class="section-rule"></div>
+</div>
+
+<div class="sc-sel-row">
+<span style="font-size:0.8rem;font-weight:600;color:var(--gray)">Cenário:</span>
+<button class="sc-sel-btn" id="sel-Conservador" onclick="setHeroScenario('Conservador')">Conservador</button>
+<button class="sc-sel-btn active" id="sel-Realista" onclick="setHeroScenario('Realista')">Realista</button>
+<button class="sc-sel-btn" id="sel-Otimista" onclick="setHeroScenario('Otimista')">Otimista</button>
+<span style="width:1px;height:20px;background:var(--gray-border);margin:0 0.25rem"></span>
+<button class="sc-sel-btn custom" id="sel-Customizado" onclick="setHeroScenario('Customizado')">Customizado</button>
+<span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">↳ ajuste por tema na aba Composição</span>
+</div>
+
+<div class="hero-grid">
+<div class="hero-card featured">
+<div class="label">Teto de automação</div>
+<div class="value" id="hero-teto">72%</div>
+<div class="sub" id="hero-teto-sub">Cenário Realista</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Tickets analisados</div>
+<div class="value">704</div>
+<div class="sub">11 temas · 10–27 abr 2026 (18 dias)</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Conteúdo</div>
+<div class="value" style="color:#3F40A8" id="card-cont-pct">34%</div>
+<div class="sub"><span id="card-cont-n">239</span> tickets · <span style="font-weight:700;color:#3F40A8">teto 100%</span></div>
+<div class="accent-bar" style="background:#3F40A8"></div>
+</div>
+<div class="hero-card">
+<div class="label">Edição</div>
+<div class="value" style="color:#FF8C42" id="card-edicao-pct">57%</div>
+<div class="sub"><span id="card-edicao-n">399</span> tickets · <span style="font-weight:700;color:#FF8C42">teto 40–75%</span></div>
+<div class="accent-bar" style="background:#FF8C42"></div>
+</div>
+<div class="hero-card">
+<div class="label">Visualização</div>
+<div class="value" style="color:#3B82F6" id="card-viz-pct">9%</div>
+<div class="sub"><span id="card-viz-n">66</span> tickets · <span style="font-weight:700;color:#3B82F6">teto 60–85%</span></div>
+<div class="accent-bar" style="background:#3B82F6"></div>
+</div>
+<div class="hero-card" style="border:2px solid #8B5CF6;background:#F3EEFE">
+<div class="label" style="color:#8B5CF6">⚠ Humano obrigatório</div>
+<div class="value" style="color:#8B5CF6" id="card-n3-pct">0.0%</div>
+<div class="sub" style="color:#8B5CF6;font-weight:600"><span id="card-n3-n">0</span> tickets · escalonamento</div>
+<div class="accent-bar" style="background:#8B5CF6"></div>
+</div>
+</div>
+
+<div class="brand-info-box">
+<span style="font-size:1.2rem">📋</span>
+<div>
+<strong>Sobre a análise:</strong> Fintech de meios de pagamento — cartões pré-pagos Visa, programa de pontos/recompensas (Pontos Only, Hiper Prêmios) e cartões de incentivo B2B. Operação 100% humana no Tactium/WhatsApp, sem IA na frente. Coleta sanitizada (PII removida), filtro de ruído pré-classificação, clustering em macro-temas via embeddings + classificação na taxonomia de 5 classes da Cloud Humans.
+</div>
+</div>
+
+<div class="section-header">
+<div class="section-title" style="font-size:1.15rem">Como classificamos os tickets</div>
+<div class="section-rule"></div>
+</div>
+<div class="tag-grid">
+<div class="tag-card"><div class="tag-name">Conteúdo</div><div class="tag-badge">100% nos 3 cenários</div><div class="tag-desc">FAQ pura — base de conhecimento resolve. "Como funciona", "qual o prazo", "o que é".</div><div class="tag-pills"><span class="pill pill-brand">Cons. 100%</span><span class="pill pill-brand">Real. 100%</span><span class="pill pill-brand">Otim. 100%</span></div></div>
+<div class="tag-card orange"><div class="tag-name">Edição</div><div class="tag-badge" style="background:var(--ch-orange-light);color:var(--ch-orange)">40% → 55% → 75%</div><div class="tag-desc">Exige escrita via API — cancelar, alterar cadastro, resetar senha. Teto cresce com integrações. Ajuste OnlyPay: -10pp em todos os cenários.</div><div class="tag-pills"><span class="pill pill-orange">Cons. 40%</span><span class="pill pill-orange">Real. 55%</span><span class="pill pill-orange">Otim. 75%</span></div></div>
+<div class="tag-card blue"><div class="tag-name">Visualização</div><div class="tag-badge" style="background:var(--blue-light);color:var(--blue)">60% → 75% → 85%</div><div class="tag-desc">Consulta read-only — status, rastreio, "onde está meu pedido". Integração de leitura resolve.</div><div class="tag-pills"><span class="pill pill-blue">Cons. 60%</span><span class="pill pill-blue">Real. 75%</span><span class="pill pill-blue">Otim. 85%</span></div></div>
+<div class="tag-card purple"><div class="tag-name">Escalonado N3</div><div class="tag-badge" style="background:var(--purple-light);color:var(--purple)">0% nos 3 cenários</div><div class="tag-desc">Humano sempre — negociação B2B, jurídico, contexto ambíguo. Handoff direto para o time. Ajuste OnlyPay: 0% de retenção em todos os cenários.</div><div class="tag-pills"><span class="pill pill-purple">Cons. 0%</span><span class="pill pill-purple">Real. 0%</span><span class="pill pill-purple">Otim. 0%</span></div></div>
+</div>
+
+<div class="info-box">
+<strong>✓ Contexto OnlyPay:</strong> 34% Conteúdo · 57% Edição · 9% Visualização · 0.0% N3. <em>Problemas com cartão</em> concentra 40.2% do volume; top-3 somam 66.1%. Teto de automação: <strong>62% conservador</strong> a <strong>84% otimista</strong>.
+</div>
+</div><div id="composicao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Composição da base de suporte</div>
+<div class="section-subtitle">11 macro-temas consolidados · 704 tickets · ordenado por volume</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setCompMode('view',this)">Visualização padrão</button>
+<button onclick="setCompMode('custom',this)">Modo Customizado</button>
+</div>
+<div id="comp-live-banner">
+<div class="live-row">
+<div>
+<div class="label">⚡ Teto Customizado (ao vivo)</div>
+<div class="num-row">
+<span class="live-num" id="live-teto">72%</span>
+<span class="delta" id="live-delta">vs. Realista padrão</span>
+</div>
+</div>
+<div class="help">Mexa os controles abaixo e veja o teto recalcular em tempo real. O mesmo número aparece na aba <strong>Visão Geral</strong>.</div>
+</div>
+</div>
+<div class="comp-section">
+<div class="comp-title">Principais temas — OnlyPay</div>
+<div class="comp-sub">No modo Customizado: ajuste automatizar / classe / retenção por tema e o teto recalcula em tempo real.</div>
+<div class="bar-row" data-id="tag0" data-class="Edição" data-total="283">
+<div class="bar-label">
+<span class="name">Problemas com cartão</span>
+<span class="desc">Questões relacionadas a desbloqueio, ativação, funcionamento e solução de problemas técnicos com cartões que requerem ações corretivas no sistema.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:100.0%;background:#FF8C42"><span>283 tickets</span></div></div>
+<div class="bar-pct">40.2%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag0-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag1" data-class="Edição" data-total="116">
+<div class="bar-label">
+<span class="name">Alteração de dados cadastrais</span>
+<span class="desc">Solicitações para modificar informações pessoais como email, telefone e CNPJ no cadastro da conta.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:41.0%;background:#FF8C42"><span>116 tickets</span></div></div>
+<div class="bar-pct">16.5%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag1-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag2" data-class="Visualização" data-total="66">
+<div class="bar-label">
+<span class="name">Informe de Rendimentos</span>
+<span class="desc">Solicitações para obter ou acessar informes de rendimentos para declaração do imposto de renda.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:23.3%;background:#3B82F6"><span>66 tickets</span></div></div>
+<div class="bar-pct">9.4%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag2-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag3" data-class="Conteúdo" data-total="66">
+<div class="bar-label">
+<span class="name">Prazo Resgate Pontos</span>
+<span class="desc">Perguntas sobre prazos para creditamento de valores de resgate de pontos e programas de fidelidade em cartões e contas.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:23.3%;background:#3F40A8"><span>66 tickets</span></div></div>
+<div class="bar-pct">9.4%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag3-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag4" data-class="Conteúdo" data-total="49">
+<div class="bar-label">
+<span class="name">Outros (long tail)</span>
+<span class="desc">TAGs com volume baixo individual: Problemas com Resgate, Atendimento Humano, Problemas de Acesso App, Código de Acesso Atendimento, Status Contestação, Emails e Ativações, Transferências e Créditos, Prazos e Acompanhamento.... Mistura FAQ-resolvíveis com casos pontuais.</span>
+<div style="margin-top:0.4rem;line-height:1.6"><code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Problemas com Resgate 6</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Atendimento Humano 6</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Problemas de Acesso App 4</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Código de Acesso Atendimento 4</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Status Contestação 3</code></div>
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:17.3%;background:#3F40A8"><span>49 tickets</span></div></div>
+<div class="bar-pct">6.8%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag4-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag5" data-class="Conteúdo" data-total="36">
+<div class="bar-label">
+<span class="name">Suporte OnlyPay</span>
+<span class="desc">Dúvidas sobre funcionalidades, problemas técnicos e procedimentos gerais do cartão e aplicativo OnlyPay.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:12.7%;background:#3F40A8"><span>36 tickets</span></div></div>
+<div class="bar-pct">5.1%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag5-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag6" data-class="Conteúdo" data-total="32">
+<div class="bar-label">
+<span class="name">Falhas em pagamentos e transferências</span>
+<span class="desc">Perguntas sobre erros, estornos automáticos, taxas e problemas no processamento de transferências, TEDs e pagamentos de boletos.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:11.3%;background:#3F40A8"><span>32 tickets</span></div></div>
+<div class="bar-pct">4.5%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag6-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag7" data-class="Conteúdo" data-total="18">
+<div class="bar-label">
+<span class="name">Transferência TED</span>
+<span class="desc">Dúvidas sobre como fazer TED, limites, horários, regras de processamento, problemas e funcionalidades do cartão.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:6.4%;background:#3F40A8"><span>18 tickets</span></div></div>
+<div class="bar-pct">2.6%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag7-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag8" data-class="Conteúdo" data-total="17">
+<div class="bar-label">
+<span class="name">Cartão Digital Funcionalidades</span>
+<span class="desc">Dúvidas sobre como usar, configurar e aproveitar todas as funcionalidades do cartão digital e pré-pago.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:6.0%;background:#3F40A8"><span>17 tickets</span></div></div>
+<div class="bar-pct">2.4%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag8-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag9" data-class="Conteúdo" data-total="14">
+<div class="bar-label">
+<span class="name">Limites e Pagamentos</span>
+<span class="desc">Dúvidas sobre limites do cartão, valores para pagamento de boletos e como solicitar aumentos de limite.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:4.9%;background:#3F40A8"><span>14 tickets</span></div></div>
+<div class="bar-pct">2.0%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag9-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag10" data-class="Conteúdo" data-total="7">
+<div class="bar-label">
+<span class="name">Erros no Sistema</span>
+<span class="desc">Problemas técnicos e mensagens de erro durante uso do aplicativo ou site.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:2.5%;background:#3F40A8"><span>7 tickets</span></div></div>
+<div class="bar-pct">1.0%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag10-pct">100%</span>
+</div>
+</div>
+</div>
+</div>
+</div><div id="impacto" class="tab-content">
+<div class="section-header">
+<div class="section-title">Impacto operacional</div>
+<div class="section-subtitle">Calculadora dinâmica baseada no cenário selecionado</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setImpactMode('qual',this)">Impacto qualitativo</button>
+<button onclick="setImpactMode('roi',this)">Modo ROI</button>
+</div>
+<div id="impact-qual">
+<div class="op-control">
+<label>Tickets/mês</label>
+<button class="ctrl-btn" onclick="changeOp('vol',-500)">−</button>
+<span class="ctrl-val-op" id="op-vol">2,000</span>
+<button class="ctrl-btn" onclick="changeOp('vol',500)">+</button>
+</div>
+<div class="op-control">
+<label>1ª resposta (h)</label>
+<button class="ctrl-btn" onclick="changeOp('ttr',-1)">−</button>
+<span class="ctrl-val-op" id="op-ttr">4</span>
+<button class="ctrl-btn" onclick="changeOp('ttr',1)">+</button>
+</div>
+<div class="op-control">
+<label>Resolução (h)</label>
+<button class="ctrl-btn" onclick="changeOp('trt',-1)">−</button>
+<span class="ctrl-val-op" id="op-trt">24</span>
+<button class="ctrl-btn" onclick="changeOp('trt',1)">+</button>
+</div>
+<div class="op-control">
+<label>CSAT atual (%)</label>
+<button class="ctrl-btn" onclick="changeOp('csat',-2)">−</button>
+<span class="ctrl-val-op" id="op-csat">75</span>
+<button class="ctrl-btn" onclick="changeOp('csat',2)">+</button>
+</div>
+<div class="metrics-grid" id="metricsGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">📈 Capacidade de escalar</div>
+<div class="scale-grid" id="scaleGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">⏱️ Tempo do time liberado</div>
+<div class="time-grid" id="timeGrid"></div>
+</div>
+<div id="impact-roi" style="display:none">
+<div class="roi-grid">
+<div class="roi-input">
+<h4>Inputs</h4>
+<div class="roi-field"><label>Volume mensal de tickets</label><input type="number" id="roi-vol" value="2000"></div>
+<div class="roi-field"><label>Custo por ticket resolvido (R$)</label><input type="text" id="roi-price"><div style="font-size:0.7rem;color:var(--gray);margin-top:0.3rem">Auto-calculado pela tabela de preços ClaudIA conforme volume. Você pode editar.</div></div>
+<div class="roi-field"><label>Custo de setup (R$)</label><input type="number" id="roi-setup" value="40000"></div>
+<div class="roi-field"><label>Teto aplicado</label><input type="text" id="roi-teto" readonly style="background:var(--gray-light)"></div>
+</div>
+<div class="roi-output">
+<h4>Resultados</h4>
+<div class="roi-period"><button class="active" onclick="setRoiPeriod('mes',this)">Por mês</button><button onclick="setRoiPeriod('ano',this)">Por ano</button></div>
+<div class="roi-result feat"><div><span class="lbl">Tickets resolvidos pela ClaudIA</span><span class="desc">com base no teto aplicado</span></div><span class="val" id="roi-resolvidos">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo variável da ClaudIA</span><span class="desc">tickets × preço/ticket</span></div><span class="val" id="roi-custo">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo por ticket resolvido</span><span class="desc">incluindo amortização de setup (12m)</span></div><span class="val" id="roi-cpt">—</span></div>
+<div class="roi-result"><div><span class="lbl">Tickets residuais (humanos)</span><span class="desc">complexidade alta / N3</span></div><span class="val" id="roi-residual">—</span></div>
+</div>
+</div>
+</div>
+</div><div id="operacao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Alinhamento operacional</div>
+<div class="section-subtitle">Como construir a base de conhecimento da ClaudIA pra OnlyPay</div>
+<div class="section-rule"></div>
+</div>
+<div class="methods-grid">
+<div class="method-card"><div class="method-head">📋 Diagnóstico → IDS</div><div class="method-body"><div class="method-desc">O próprio output deste relatório vira a primeira leva de IDS</div><div class="vant">✓ Cobertura imediata</div><div class="method-text">Os conteúdos canônicos gerados aqui (perguntas + respostas) são importados direto pra base. Top temas cobertos no dia 1.</div></div></div>
+<div class="method-card"><div class="method-head">🔄 Conversas reais</div><div class="method-body"><div class="method-desc">Após go-live, monitoramento contínuo dos tickets que a IA não resolveu</div><div class="vant">✓ Aprende com a operação</div><div class="method-text">Toda semana novas perguntas frequentes são incorporadas à IDS. A base evolui com o uso real.</div></div></div>
+<div class="method-card"><div class="method-head">📚 Base existente</div><div class="method-body"><div class="method-desc">FAQs, central de ajuda, manuais internos do cliente</div><div class="vant">✓ Reaproveitamento</div><div class="method-text">Importação e adaptação ao formato N1 da ClaudIA. Versão controlada, audit trail completo.</div></div></div>
+<div class="method-card"><div class="method-head">🛠️ Integrações API</div><div class="method-body"><div class="method-desc">Conectar ClaudIA aos sistemas internos do cliente</div><div class="vant">✓ Destrava Edição e Visualização</div><div class="method-text">APIs de consulta de status, escrita em cadastro, recuperação de senha. Sem integração: só Conteúdo automatiza (34% da base).</div></div></div>
+</div>
+</div><div id="auditoria" class="tab-content">
+<div class="section-header">
+<div class="section-title">Amostras de auditoria</div>
+<div class="section-subtitle">Um ticket real por macro-tema · PII removida · 11 exemplos</div>
+<div class="section-rule"></div>
+</div>
+<div class="audit-filter-bar" id="auditFilterBar">
+<span class="filter-label">Filtrar:</span>
+<button class="filter-btn active" onclick="filterAudit('all',this)">Todos</button>
+<button class="filter-btn cont" onclick="filterAudit('classif-conteudo',this)">🟢 Conteúdo</button>
+<button class="filter-btn edicao" onclick="filterAudit('classif-edicao',this)">🟠 Edição</button>
+<button class="filter-btn viz" onclick="filterAudit('classif-visualizacao',this)">🔵 Visualização</button>
+<button class="filter-btn n3" onclick="filterAudit('classif-n3',this)">🟣 N3</button>
+<span class="audit-count" id="auditCount"></span>
+</div>
+<div class="audit-grid">
+<div class="ticket-card" data-classif="edicao" data-tag="tag0">
+<div class="ticket-head">
+<span class="ticket-tag-label">Problemas com cartão</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Quanto tempo demora para desbloquear um cartão e quando o saldo fica disponível?</div>
+<div class="msg-bubble agent">O cartão foi desbloqueado hoje (10/04) e o saldo ficará disponível em até 48hrs úteis após o desbloqueio, desde que a empresa da campanha tenha feito a liberação.</div>
+<div class="msg-who">283 tickets · 40.2% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Questões relacionadas a desbloqueio, ativação, funcionamento e solução de problemas técnicos com cartões que requerem ações corretivas no sistema.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag1">
+<div class="ticket-head">
+<span class="ticket-tag-label">Alteração de dados cadastrais</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Não estou recebendo o token por email para desbloquear meu voucher/cartão, mesmo após fornecer dois emails diferentes. Existe outra forma de receber o token?</div>
+<div class="msg-bubble agent">O agente verificou o sistema, confirmou que o email foi enviado, pediu verificação de spam, e como alternativa solicitou foto com documento para fornecer o token diretamente no chat</div>
+<div class="msg-who">116 tickets · 16.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Solicitações para modificar informações pessoais como email, telefone e CNPJ no cadastro da conta.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag2">
+<div class="ticket-head">
+<span class="ticket-tag-label">Informe de Rendimentos</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como obter o informe de rendimento da ONLYPAY</div>
+<div class="msg-bubble agent">Orientou o usuário a acessar o link https://informe.onlypay.com.br/ para solicitar automaticamente ou enviar e-mail para informerendimentocorteva@onlypay.com.br caso não consiga</div>
+<div class="msg-who">66 tickets · 9.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Solicitações para obter ou acessar informes de rendimentos para declaração do imposto de renda.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag3">
+<div class="ticket-head">
+<span class="ticket-tag-label">Prazo Resgate Pontos</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Solicitou resgate de pontos na segunda-feira e ainda não recebeu o valor no cartão</div>
+<div class="msg-bubble agent">Informou que o prazo é de até 5 dias úteis e forneceu contatos para caso o prazo tenha sido ultrapassado</div>
+<div class="msg-who">66 tickets · 9.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre prazos para creditamento de valores de resgate de pontos e programas de fidelidade em cartões e contas.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag4">
+<div class="ticket-head">
+<span class="ticket-tag-label">Outros (long tail)</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">(sem amostra)</div>
+
+<div class="msg-who">49 tickets · 6.8% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> TAGs com volume baixo individual: Problemas com Resgate, Atendimento Humano, Problemas de Acesso App, Código de Acesso Atendimento, Status Contestação, Emails e Ativações, Transferências e Créditos, Prazos e Acompanhamento.... Mistura FAQ-resolvíveis com casos pontuais.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag5">
+<div class="ticket-head">
+<span class="ticket-tag-label">Suporte OnlyPay</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Estou tentando tirar dinheiro da minha conta OnlyPay através do pagamento de um boleto, mas está aparecendo uma mensagem de erro</div>
+<div class="msg-bubble agent">Solicitou o código do boleto e fez limpeza no sistema para resolver o erro, permitindo que o usuário conseguisse realizar o pagamento</div>
+<div class="msg-who">36 tickets · 5.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas sobre funcionalidades, problemas técnicos e procedimentos gerais do cartão e aplicativo OnlyPay.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag6">
+<div class="ticket-head">
+<span class="ticket-tag-label">Falhas em pagamentos e transferências</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Se eu fizer uma transferência para conta errada e o sistema devolver automaticamente, vocês também devolvem a taxa de transferência cobrada?</div>
+<div class="msg-bubble agent">A taxa da TED não é estornada devido ao erro de digitação</div>
+<div class="msg-who">32 tickets · 4.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre erros, estornos automáticos, taxas e problemas no processamento de transferências, TEDs e pagamentos de boletos.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag7">
+<div class="ticket-head">
+<span class="ticket-tag-label">Transferência TED</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Estou tentando fazer uma transferência TED e está dando erro, o que pode ser? E quando posso fazer outra transferência após uma tentativa?</div>
+<div class="msg-bubble agent">Orientou sobre não precisar do dígito da agência na TED, informou que transferências só são processadas na segunda-feira durante o dia, e confirmou que pode fazer nova transferência após 15 minutos mesmo sem a anterior ter sido processada.</div>
+<div class="msg-who">18 tickets · 2.6% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas sobre como fazer TED, limites, horários, regras de processamento, problemas e funcionalidades do cartão.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag8">
+<div class="ticket-head">
+<span class="ticket-tag-label">Cartão Digital Funcionalidades</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como fazer para retirar o valor que está no cartão Digital</div>
+<div class="msg-bubble agent">O agente explicou as funcionalidades do cartão digital (compras online, recarga de celular, pagamento de boletos) mas não respondeu especificamente como retirar o valor do cartão</div>
+<div class="msg-who">17 tickets · 2.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas sobre como usar, configurar e aproveitar todas as funcionalidades do cartão digital e pré-pago.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag9">
+<div class="ticket-head">
+<span class="ticket-tag-label">Limites e Pagamentos</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como utilizar os créditos do cartão para realizar compras (peças, maquinários, carros) e pagamento de boletos de alto valor, incluindo limites, taxas e procedimentos</div>
+<div class="msg-bubble agent">Explicou as funções do cartão (pagamento de boletos, recarga, compras online até R$ 2.000/dia, compras físicas até R$ 10.000/dia), informou sobre possibilidade de aumento de limite, taxa de R$ 1,00 por boleto, e ofereceu solicitação de aumento para pagamento de boletos</div>
+<div class="msg-who">14 tickets · 2.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas sobre limites do cartão, valores para pagamento de boletos e como solicitar aumentos de limite.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag10">
+<div class="ticket-head">
+<span class="ticket-tag-label">Erros no Sistema</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Está com problema no cadastro de senha - seguiu os passos mas aparece uma mensagem de erro, e também não consegue alterar o email no processo de atualização cadastral</div>
+<div class="msg-bubble agent">Agente abriu chamado com suporte de TI para analisar o problema de acesso, com prazo de retorno de até 24 horas úteis</div>
+<div class="msg-who">7 tickets · 1.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Problemas técnicos e mensagens de erro durante uso do aplicativo ou site.</div>
+</div>
+</div>
+</div>
+</div>
+</main><script id="data" type="application/json">{"macros": [{"id": "tag0", "name": "Problemas com cartão", "description": "Questões relacionadas a desbloqueio, ativação, funcionamento e solução de problemas técnicos com cartões que requerem ações corretivas no sistema.", "total": 283, "pct": 40.2, "class": "Edição"}, {"id": "tag1", "name": "Alteração de dados cadastrais", "description": "Solicitações para modificar informações pessoais como email, telefone e CNPJ no cadastro da conta.", "total": 116, "pct": 16.5, "class": "Edição"}, {"id": "tag2", "name": "Informe de Rendimentos", "description": "Solicitações para obter ou acessar informes de rendimentos para declaração do imposto de renda.", "total": 66, "pct": 9.4, "class": "Visualização"}, {"id": "tag3", "name": "Prazo Resgate Pontos", "description": "Perguntas sobre prazos para creditamento de valores de resgate de pontos e programas de fidelidade em cartões e contas.", "total": 66, "pct": 9.4, "class": "Conteúdo"}, {"id": "tag4", "name": "Outros (long tail)", "description": "TAGs com volume baixo individual: Problemas com Resgate, Atendimento Humano, Problemas de Acesso App, Código de Acesso Atendimento, Status Contestação, Emails e Ativações, Transferências e Créditos, Prazos e Acompanhamento.... Mistura FAQ-resolvíveis com casos pontuais.", "total": 49, "pct": 6.8, "class": "Conteúdo"}, {"id": "tag5", "name": "Suporte OnlyPay", "description": "Dúvidas sobre funcionalidades, problemas técnicos e procedimentos gerais do cartão e aplicativo OnlyPay.", "total": 36, "pct": 5.1, "class": "Conteúdo"}, {"id": "tag6", "name": "Falhas em pagamentos e transferências", "description": "Perguntas sobre erros, estornos automáticos, taxas e problemas no processamento de transferências, TEDs e pagamentos de boletos.", "total": 32, "pct": 4.5, "class": "Conteúdo"}, {"id": "tag7", "name": "Transferência TED", "description": "Dúvidas sobre como fazer TED, limites, horários, regras de processamento, problemas e funcionalidades do cartão.", "total": 18, "pct": 2.6, "class": "Conteúdo"}, {"id": "tag8", "name": "Cartão Digital Funcionalidades", "description": "Dúvidas sobre como usar, configurar e aproveitar todas as funcionalidades do cartão digital e pré-pago.", "total": 17, "pct": 2.4, "class": "Conteúdo"}, {"id": "tag9", "name": "Limites e Pagamentos", "description": "Dúvidas sobre limites do cartão, valores para pagamento de boletos e como solicitar aumentos de limite.", "total": 14, "pct": 2.0, "class": "Conteúdo"}, {"id": "tag10", "name": "Erros no Sistema", "description": "Problemas técnicos e mensagens de erro durante uso do aplicativo ou site.", "total": 7, "pct": 1.0, "class": "Conteúdo"}], "total": 704, "tetos": {"Conservador": 62.2, "Realista": 72.2, "Otimista": 84.4}, "retencao": {"Conservador": {"Conteúdo": 1.0, "Edição": 0.4, "Visualização": 0.6, "Escalonado N3": 0.0}, "Realista": {"Conteúdo": 1.0, "Edição": 0.55, "Visualização": 0.75, "Escalonado N3": 0.0}, "Otimista": {"Conteúdo": 1.0, "Edição": 0.75, "Visualização": 0.85, "Escalonado N3": 0.0}}, "pricing_tiers": [[4999, 3.89], [9999, 3.68], [24999, 3.31], [49999, 2.61], [1000000000, 2.42]]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const TETOS = DATA.retencao;
+const TETO_POND = DATA.tetos;
+let currentScenario = 'Realista';
+let op = { ttr:4, trt:24, csat:75, vol:2000 };
+let roiPeriod = 'mes';
+
+const CSTATE = {};
+DATA.macros.forEach(m => {
+  CSTATE[m.id] = {
+    cls: m.class,
+    include: m.class !== 'Escalonado N3',
+    ret: m.class === 'Conteúdo' ? 100 : (m.class === 'Edição' ? 65 : (m.class === 'Visualização' ? 75 : 5))
+  };
+});
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'impacto') renderImpact();
+}
+
+function computeCustomTeto() {
+  let s = 0;
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    if (st.include) s += m.total * st.ret / 100;
+  });
+  return s / DATA.total * 100;
+}
+
+function updateDistribution() {
+  const dist = {'Conteúdo':0, 'Edição':0, 'Visualização':0, 'Escalonado N3':0};
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    dist[st.cls] = (dist[st.cls] || 0) + m.total;
+  });
+  const total = DATA.total;
+  const conPct = dist['Conteúdo'] / total * 100;
+  const conN = dist['Conteúdo'];
+  const edN = dist['Edição'];
+  const edPct = edN / total * 100;
+  const vizN = dist['Visualização'];
+  const vizPct = vizN / total * 100;
+  const n3N = dist['Escalonado N3'];
+  const n3Pct = n3N / total * 100;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('card-cont-pct', Math.round(conPct) + '%');
+  set('card-cont-n', conN.toLocaleString('pt-BR'));
+  set('card-edicao-pct', Math.round(edPct) + '%');
+  set('card-edicao-n', edN.toLocaleString('pt-BR'));
+  set('card-viz-pct', Math.round(vizPct) + '%');
+  set('card-viz-n', vizN.toLocaleString('pt-BR'));
+  set('card-n3-pct', n3Pct.toFixed(1) + '%');
+  set('card-n3-n', n3N.toLocaleString('pt-BR'));
+  ['card-cont-pct','card-edicao-pct','card-viz-pct','card-n3-pct'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.transition = 'transform 0.18s';
+      el.style.transform = 'scale(1.06)';
+      setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+    }
+  });
+}
+
+function setHeroScenario(name) {
+  document.querySelectorAll('.sc-sel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sel-'+name).classList.add('active');
+  currentScenario = name;
+  let teto = (name === 'Customizado') ? computeCustomTeto() : TETO_POND[name];
+  document.getElementById('hero-teto').textContent = Math.round(teto) + '%';
+  document.getElementById('hero-teto-sub').textContent = 'Cenário ' + name;
+  const liveEl = document.getElementById('live-teto');
+  if (liveEl) liveEl.textContent = Math.round(teto) + '%';
+  const liveDelta = document.getElementById('live-delta');
+  if (liveDelta) {
+    const realTeto = TETO_POND['Realista'];
+    const d = teto - realTeto;
+    const sign = d >= 0 ? '+' : '';
+    liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+  }
+  updateDistribution();
+  renderImpact();
+  renderROI();
+}
+
+function setCompMode(mode, btn) {
+  document.querySelectorAll('#composicao .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const show = (mode === 'custom');
+  document.querySelectorAll('.bar-customize').forEach(el => el.style.display = show ? 'flex' : 'none');
+  document.getElementById('comp-live-banner').style.display = show ? 'block' : 'none';
+  if (show) setHeroScenario('Customizado');
+}
+
+document.querySelectorAll('.bar-row').forEach(row => {
+  const id = row.dataset.id;
+  const incEl = row.querySelector('input[data-action="include"]');
+  const clsEl = row.querySelector('select[data-action="cls"]');
+  const retEl = row.querySelector('input[data-action="ret"]');
+  const pctEl = row.querySelector('.ret-pct');
+  if (!incEl) return;
+  if (CSTATE[id].cls === 'Escalonado N3') incEl.checked = false;
+  pctEl.textContent = retEl.value + '%';
+  function onChange() {
+    CSTATE[id].include = incEl.checked;
+    CSTATE[id].cls = clsEl.value;
+    CSTATE[id].ret = parseInt(retEl.value);
+    row.classList.toggle('excluded', !incEl.checked);
+    pctEl.textContent = retEl.value + '%';
+    if (currentScenario === 'Customizado') {
+      const teto = computeCustomTeto();
+      const heroEl = document.getElementById('hero-teto');
+      const liveEl = document.getElementById('live-teto');
+      const liveDelta = document.getElementById('live-delta');
+      if (heroEl) {
+        heroEl.textContent = Math.round(teto) + '%';
+        heroEl.style.transition = 'transform 0.18s';
+        heroEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { heroEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveEl) {
+        liveEl.textContent = Math.round(teto) + '%';
+        liveEl.style.transition = 'transform 0.18s';
+        liveEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { liveEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveDelta) {
+        const realTeto = TETO_POND['Realista'];
+        const d = teto - realTeto;
+        const sign = d >= 0 ? '+' : '';
+        liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+      }
+      updateDistribution();
+      renderImpact();
+      renderROI();
+    }
+  }
+  incEl.addEventListener('change', onChange);
+  clsEl.addEventListener('change', () => {
+    const def = clsEl.value === 'Conteúdo' ? 100 : (clsEl.value === 'Edição' ? 65 : (clsEl.value === 'Visualização' ? 75 : 5));
+    retEl.value = def;
+    onChange();
+  });
+  retEl.addEventListener('input', onChange);
+});
+
+function fmt(n) { return n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+function fmtBR(n) { return 'R$ ' + n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+
+function changeOp(key, d) {
+  const limits = { ttr:[1,48], trt:[2,168], csat:[10,100], vol:[200,100000] };
+  op[key] = Math.max(limits[key][0], Math.min(limits[key][1], op[key]+d));
+  renderImpact();
+}
+
+function getCurrentTeto() {
+  return (currentScenario === 'Customizado') ? computeCustomTeto() : TETO_POND[currentScenario];
+}
+
+function renderImpact() {
+  const teto = getCurrentTeto() / 100;
+  const iaVol = Math.round(op.vol * teto);
+  const human = op.vol - iaVol;
+  const trtIA = Math.max(1, Math.round(op.trt * 0.35));
+  const csatIA = Math.min(98, Math.round(op.csat * 1.18));
+  const pctFree = Math.round((iaVol / op.vol) * 100);
+  document.getElementById('op-ttr').textContent = op.ttr;
+  document.getElementById('op-trt').textContent = op.trt;
+  document.getElementById('op-csat').textContent = op.csat;
+  document.getElementById('op-vol').textContent = fmt(op.vol);
+  const mg = document.getElementById('metricsGrid');
+  if (mg) mg.innerHTML = `
+    <div class="impact-card highlight">
+      <div class="impact-label">⚡ Tempo de 1ª resposta</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.ttr}h</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">&lt;5min</div><div class="impact-sub">Com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ ${Math.round(op.ttr*60/5)}× mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">🕐 Tempo de resolução</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.trt}h</div><div class="impact-sub">Hoje (média)</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${trtIA}h</div><div class="impact-sub">Tickets automatizados</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ 65% mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">😊 CSAT estimado</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.csat}%</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${csatIA}%</div><div class="impact-sub">Projeção com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↑ +${csatIA - op.csat}pp de satisfação</span></div>
+    </div>
+    <div class="impact-card highlight">
+      <div class="impact-label">🤖 Tickets resolvidos pela ClaudIA</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">0</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${fmt(iaVol)}</div><div class="impact-sub">Por mês</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">${pctFree}% do volume total</span></div>
+    </div>`;
+  const sg = document.getElementById('scaleGrid');
+  if (sg) sg.innerHTML = `
+    <div class="scale-card"><div class="scale-val">+50%</div><div class="scale-label">${fmt(Math.round(op.vol*1.5))} tickets/mês<br>sem novo headcount</div></div>
+    <div class="scale-card featured"><div class="scale-val">2×</div><div class="scale-label">${fmt(op.vol*2)} tickets/mês<br>mesma equipe</div></div>
+    <div class="scale-card"><div class="scale-val">3×</div><div class="scale-label">${fmt(op.vol*3)} tickets/mês<br>com pequeno reforço</div></div>`;
+  const tg = document.getElementById('timeGrid');
+  if (tg) tg.innerHTML = `
+    <div class="time-card"><div class="time-icon">⏱️</div><div class="time-title">${fmt(Math.round(pctFree * op.vol * 0.05))}h liberadas/mês</div><div class="time-desc">Horas que o time para de gastar em tickets repetitivos e usa em casos complexos.</div></div>
+    <div class="time-card"><div class="time-icon">🎯</div><div class="time-title">Foco no que importa</div><div class="time-desc">Os ${fmt(human)} tickets humanos/mês recebem atenção total — casos complexos e exceções.</div></div>
+    <div class="time-card"><div class="time-icon">📈</div><div class="time-title">Escala sem contratação</div><div class="time-desc">Crescimento absorvido pela ClaudIA — equipe atual suporta múltiplos do volume sem novo headcount.</div></div>`;
+}
+
+function setImpactMode(mode, btn) {
+  document.querySelectorAll('#impacto .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('impact-qual').style.display = (mode === 'qual') ? '' : 'none';
+  document.getElementById('impact-roi').style.display = (mode === 'roi') ? '' : 'none';
+  if (mode === 'roi') renderROI();
+}
+
+function priceForVolume(v) {
+  for (const [cap, p] of DATA.pricing_tiers) { if (v <= cap) return p; }
+  return DATA.pricing_tiers[DATA.pricing_tiers.length-1][1];
+}
+
+let priceManuallySet = false;
+function renderROI() {
+  const teto = getCurrentTeto();
+  const vol = parseInt(document.getElementById('roi-vol').value) || 0;
+  const setup = parseFloat(document.getElementById('roi-setup').value) || 0;
+  const priceEl = document.getElementById('roi-price');
+  if (!priceManuallySet) priceEl.value = priceForVolume(vol).toFixed(2);
+  const price = parseFloat(priceEl.value) || 0;
+  const resolvidos = vol * teto / 100;
+  const residual = vol - resolvidos;
+  const custoVar = resolvidos * price;
+  const mult = roiPeriod === 'ano' ? 12 : 1;
+  document.getElementById('roi-teto').value = Math.round(teto) + '% (' + currentScenario + ')';
+  document.getElementById('roi-resolvidos').textContent = fmt(resolvidos*mult);
+  document.getElementById('roi-custo').textContent = fmtBR(custoVar*mult);
+  const cpt = resolvidos > 0 ? (custoVar + setup/12) / resolvidos : 0;
+  document.getElementById('roi-cpt').textContent = fmtBR(cpt);
+  document.getElementById('roi-residual').textContent = fmt(residual*mult);
+}
+
+function setRoiPeriod(p, btn) {
+  document.querySelectorAll('.roi-period button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  roiPeriod = p;
+  renderROI();
+}
+
+document.getElementById('roi-vol').addEventListener('input', () => { priceManuallySet = false; renderROI(); });
+document.getElementById('roi-price').addEventListener('input', () => { priceManuallySet = true; renderROI(); });
+document.getElementById('roi-setup').addEventListener('input', renderROI);
+
+function filterAudit(filter, btn) {
+  document.querySelectorAll('#auditFilterBar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.ticket-card');
+  let visible = 0;
+  cards.forEach(card => {
+    let show = false;
+    if (filter === 'all') show = true;
+    else if (filter.startsWith('classif-')) show = card.dataset.classif === filter.replace('classif-','');
+    card.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('auditCount').textContent = visible + ' de ' + cards.length + ' exemplos';
+}
+
+renderImpact();
+renderROI();
+filterAudit('all', document.querySelector('#auditFilterBar .filter-btn'));
+</script>
+</body>
+</html>
